@@ -20,14 +20,21 @@ type Podcast struct {
 	Show          *ShowMeta
 }
 
-// Get retrieves the data for a single podcast from MyRadio given it's ID.
+// GetPodcast retrieves a single podcast from MyRadio by ID.
 // This consumes one API request.
-func (s *Session) Get(id int) (podcast *Podcast, err error) {
+func (s *Session) GetPodcast(id int) (podcast *Podcast, err error) {
 	err = s.getf("/podcast/%d", id).Into(&podcast)
 	return
 }
 
-// Get retrieves the data for a single podcast, and its associated show.
+// Get retrieves a single podcast from MyRadio by ID.
+//
+// Deprecated: use GetPodcast instead.
+func (s *Session) Get(id int) (*Podcast, error) {
+	return s.GetPodcast(id)
+}
+
+// GetPodcastWithShow retrieves a single podcast and its associated show.
 // This only consumes one API request.
 func (s *Session) GetPodcastWithShow(id int) (podcast *Podcast, err error) {
 	req := api.NewRequestf("/podcast/%d", id)
